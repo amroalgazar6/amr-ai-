@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Universal 2026 | النظام الشامل</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com">
+    <style>
+        /* CSS Settings - تنسيقات الواجهة */
+        :root {
+            --bg-main: #0b0f1a;
+            --sidebar-color: #161b2c;
+            --accent: #00d2ff;
+            --text-color: #e2e8f0;
+            --msg-ai: #1e293b;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-color);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Sidebar - القائمة الجانبية (السجلات والحسابات) */
+        .sidebar {
+            width: 300px;
+            background: var(--sidebar-color);
+            border-left: 1px solid #2d3748;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .logo { font-size: 22px; font-weight: 900; color: var(--accent); margin-bottom: 30px; text-align: center; letter-spacing: 1px; }
+
+        .btn-action {
+            background: #2d3748; color: white; border: none; padding: 12px;
+            border-radius: 10px; cursor: pointer; margin-bottom: 10px;
+            display: flex; align-items: center; gap: 10px; transition: var(--transition);
+        }
+        .btn-action:hover { background: var(--accent); color: #000; }
+
+        .history-section { flex-grow: 1; overflow-y: auto; margin: 20px 0; }
+        .history-title { font-size: 12px; color: #718096; text-transform: uppercase; margin-bottom: 15px; }
+        .history-item { padding: 10px; border-radius: 8px; font-size: 14px; cursor: pointer; margin-bottom: 5px; }
+        .history-item:hover { background: #1e293b; }
+
+        .user-profile {
+            border-top: 1px solid #2d3748; padding-top: 20px;
+        }
+        .user-info { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+        .user-info img { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--accent); }
+
+        /* Main Content - منطقة الدردشة */
+        .main-chat {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            background: radial-gradient(circle at center, #111827 0%, #0b0f1a 100%);
+        }
+
+        header {
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(22, 27, 44, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .status-bar { font-size: 13px; color: var(--accent); }
+
+        .chat-window {
+            flex-grow: 1;
+            padding: 30px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .bubble { max-width: 80%; padding: 15px 20px; border-radius: 18px; line-height: 1.6; position: relative; }
+        .ai-bubble { background: var(--msg-ai); border-bottom-right-radius: 2px; align-self: flex-start; }
+        .user-bubble { background: var(--accent); color: #000; align-self: flex-end; border-bottom-left-radius: 2px; }
+
+        /* Input Area - صندوق الإدخال */
+        .input-container {
+            padding: 20px 50px;
+            background: linear-gradient(to top, var(--bg-main), transparent);
+        }
+
+        .input-box {
+            background: #1e293b;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            padding: 10px 20px;
+            border: 1px solid #334155;
+        }
+
+        .input-box input {
+            flex-grow: 1; background: transparent; border: none;
+            color: white; padding: 10px; outline: none; font-size: 16px;
+        }
+
+        .tool-icons { display: flex; gap: 15px; color: #94a3b8; font-size: 18px; }
+        .tool-icons i { cursor: pointer; transition: 0.3s; }
+        .tool-icons i:hover { color: var(--accent); }
+
+        .send-btn {
+            background: var(--accent); width: 45px; height: 45px;
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; color: #000; cursor: pointer; margin-right: 15px;
+        }
+
+        footer { text-align: center; font-size: 11px; color: #4b5563; padding: 10px; }
+    </style>
+</head>
+<body>
+
+    <!-- القائمة الجانبية -->
+    <aside class="sidebar">
+        <div class="logo"><i class="fas fa-robot"></i> AI UNIVERSAL</div>
+        
+        <button class="btn-action"><i class="fas fa-plus"></i> دردشة جديدة</button>
+        
+        <div class="history-section">
+            <p class="history-title">سجلات الدردشة المحفوظة</p>
+            <div class="history-item"><i class="far fa-comment"></i> أسعار الذهب والعملات اليوم</div>
+            <div class="history-item"><i class="far fa-comment"></i> حل رياضيات - الثانوية العامة</div>
+            <div class="history-item"><i class="far fa-comment"></i> قصص الأنبياء - آدم عليه السلام</div>
+            <div class="history-item"><i class="far fa-comment"></i> مواصفات سيارات 2026</div>
+        </div>
+
+        <div class="user-profile">
+            <div class="user-info">
+                <img src="https://ui-avatars.com" alt="User">
+                <div>
+                    <div style="font-weight: bold; font-size: 14px;">مستخدم 2026</div>
+                    <div style="font-size: 11px; color: #718096;">الحساب النشط</div>
+                </div>
+            </div>
+            <button class="btn-action" style="width: 100%; font-size: 13px;"><i class="fas fa-user-plus"></i> إضافة حساب آخر</button>
+            <button class="btn-action" style="width: 100%; font-size: 13px; background: #742a2a;"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</button>
+        </div>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-chat">
+        <header>
+            <div class="status-bar">
+                <i class="far fa-calendar-alt"></i> <span id="dateText">23 فبراير 2026 | 6 شعبان 1447</span>
+            </div>
+            <div class="tool-icons" style="color: var(--accent); font-size: 14px;">
+                <span><i class="fas fa-phone-alt"></i> مكالمة صوتية</span>
+                <span style="margin-right: 20px;"><i class="fas fa-language"></i> جميع اللغات</span>
+            </div>
+        </header>
+
+        <div class="chat-window">
+            <div class="bubble ai-bubble">
+                مرحباً بك في النظام الذكي الشامل لعام 2026. 
+                أنا مدرب على حل المناهج التعليمية، تتبع أسعار الذهب والعملات، علوم الفضاء، وتاريخ الأديان. 
+                <br><b>ملاحظة أمنية:</b> لا أدعم طلبات الاختراق أو الهكر. كيف يمكنني مساعدتك؟
+            </div>
+            <div class="bubble user-bubble">
+                أريد معرفة سعر الذهب اليوم وحل مسألة في الكيمياء.
+            </div>
+        </div>
+
+        <!-- منطقة الإدخال -->
+        <div class="input-container">
+            <div class="input-box">
+                <div class="tool-icons">
+                    <label title="إرفاق ملفات"><i class="fas fa-paperclip"></i><input type="file" hidden></label>
+                    <label title="إرسال صور"><i class="fas fa-camera"></i><input type="file" accept="image/*" hidden></label>
+                    <i class="fas fa-microphone" title="تحدث صوتياً"></i>
+                </div>
+                <input type="text" placeholder="اسأل عن: العملات، التعليم، الفضاء، الأنبياء، النقل...">
+                <div class="send-btn">
+                    <i class="fas fa-paper-plane"></i>
+                </div>
+            </div>
+            <footer>جميع الحقوق محفوظة © 2026 | مدعوم بالذكاء الاصطناعي العالمي</footer>
+        </div>
+    </main>
+
+    <script>
+        // كود بسيط لعرض الوقت والتاريخ بشكل تفاعلي
+        function updateTime() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            // هنا يمكنك إضافة مكتبة لإظهار التاريخ الهجري بدقة
+            document.getElementById('dateText').innerText = now.toLocaleDateString('ar-EG', options);
+        }
+        setInterval(updateTime, 1000);
+    </script>
+</body>
+</html>
